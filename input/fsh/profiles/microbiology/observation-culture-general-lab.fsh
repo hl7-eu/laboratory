@@ -34,7 +34,7 @@ Description: """General culture of a specimen with media and conditions that det
 * value[x] only CodeableConcept
 * valueCodeableConcept from CultureGrowthEuVs (required)
 * value[x] ^short = "No growth or Organism growth"
-* value[x] ^comment = "264868006 |No growth| or 365698005 |Organism growth|. The organism that grew is not the value of the culture; it is the value of the identification that follows. An indeterminate culture — contaminated, insufficient material — is not a value; it is given in dataAbsentReason. The binding is required: growth or no growth is a closed choice. The amount of growth belongs to the quantification; normal flora is the value of the identification that follows; local codes may be sent as additional codings."
+* value[x] ^comment = "264868006 |No growth| or 365698005 |Organism growth|. The organism that grew is not the value of the culture; it is the value of the identification that follows. An indeterminate culture — contaminated, insufficient material — is not a value; it is given in dataAbsentReason. The binding is required: growth or no growth is a closed choice. The amount of growth belongs to the quantification; normal flora is reported by the identification that follows; local codes may be sent as additional codings."
 
 * method from CultureGeneralTechniqueEuVs (extensible)
 * method ^short = "The culture technique: aerobic, anaerobic, or microbial culture"

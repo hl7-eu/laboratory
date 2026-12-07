@@ -226,7 +226,7 @@ anything grow?*
 | no result | `Observation.dataAbsentReason` | `82334004` *Indeterminate* and the FHIR data-absent-reason codes |
 
 {% capture op_text %}
-The workbook prefers `41852-5 |Microorganism or agent identified in Specimen|` for the general culture and allows `11475-1`. This guide uses `11475-1` only, so that culture and identification keep distinct codes (white paper, principle 1); `41852-5` stays the code of the identification. The result is bound required, as the workbook asks (sheet Culture General, H27). Normal flora, which neither the workbook nor the white paper mention, is the value of the identification, not of the culture. Open as well: whether an interpretation is needed, and whether a general culture code with the property `PrThr`, as requested in Berlin, would replace `11475-1`.
+The workbook prefers `41852-5 |Microorganism or agent identified in Specimen|` for the general culture and allows `11475-1`. This guide uses `11475-1` only, so that culture and identification keep distinct codes (white paper, principle 1); `41852-5` stays the code of the identification. The result is bound required, as the workbook asks (sheet Culture General, H27). Normal flora, which neither the workbook nor the white paper mention, is reported by the identification, not by the culture: as its value, repeated in `interpretation`. The discussion of 2026-12-07 preferred `interpretation` over the value; the value stays because `eu-lab-1` requires one. Open as well: whether an interpretation is needed, and whether a general culture code with the property `PrThr`, as requested in Berlin, would replace `11475-1`.
 {% endcapture %}
 {% include open-item.html issue=188 typ="interim" title="Code of the general culture" text=op_text %}
 
@@ -238,8 +238,9 @@ indeterminate culture to `dataAbsentReason`; local codes may be sent as
 additional codings.
 
 **Normal flora is reported by the identification.** A culture that grew only
-normal flora reports *Organism growth*; `23506009` *Normal flora*, a SNOMED CT
-finding, is the value of the identification that follows.
+normal flora reports *Organism growth*; the identification that follows carries
+`23506009` *Normal flora*, a SNOMED CT finding, as its value and repeats it in
+`interpretation` ([Issue #188](#op-issue-188)).
 
 **One observation per culture condition.** `Observation.method` holds one code.
 A blood culture set with an aerobic and an anaerobic bottle gives two
@@ -367,7 +368,10 @@ identified in Specimen*; parasites are reported with `41852-5`.
 **The result is the organism** from the SNOMED CT organism hierarchies, or
 `260415000 |Not detected|` when the examination was performed and nothing was
 identified. A culture that grew only normal flora is identified as `23506009`
-*Normal flora*, a finding rather than an organism ([Issue #188](#op-issue-188)).
+*Normal flora*, a finding rather than an organism. The value is repeated in
+`interpretation`, where the discussion of 2026-12-07 would rather have it alone;
+`eu-lab-1` requires a value, so the value stays for now
+([Issue #188](#op-issue-188)).
 
 **An organism assessed as normal flora** is identified as the organism; the
 assessment is given in `interpretation` as `23506009` *Normal flora*, since no
