@@ -369,6 +369,15 @@ identified in Specimen*; parasites are reported with `41852-5`.
 identified. A culture that grew only normal flora is identified as `23506009`
 *Normal flora*, a finding rather than an organism ([Issue #188](#op-issue-188)).
 
+**An organism assessed as normal flora** is identified as the organism; the
+assessment is given in `interpretation` as `23506009` *Normal flora*, since no
+HL7 v3 interpretation code covers it ([Issue #217](#op-issue-217)).
+
+{% capture op_text %}
+An identified organism that the laboratory assesses as normal flora, e.g. *Staphylococcus epidermidis* in a wound swab, carries the organism as value and `23506009` *Normal flora* in `interpretation`. Is this the right concept, or should an interpretation code be requested? Should `interpretation` be bound?
+{% endcapture %}
+{% include open-item.html issue=217 typ="interim" title="Organism assessed as normal flora" text=op_text %}
+
 #### Phenotypic identification
 
 The phenotypic techniques are MALDI-TOF mass spectrometry
@@ -1179,6 +1188,7 @@ of the workgroup.
 | [#213](https://github.com/hl7-eu/laboratory/issues/213) | Serology: profiles and the place of antigen tests | [Serology](#op-issue-213) |
 | [#214](https://github.com/hl7-eu/laboratory/issues/214) | Colony count | [Quantification](#op-issue-214) |
 | [#215](https://github.com/hl7-eu/laboratory/issues/215) | Merging profiles with the same question and answer type | [Profiles](#op-issue-215) |
+| [#217](https://github.com/hl7-eu/laboratory/issues/217) | Identification: organism assessed as normal flora | [Identification](#op-issue-217) |
 
 **Codes requested** and not yet available. Each request is tracked as an issue with its origin and the status of submission and availability; submitting is up to the workgroup.
 
