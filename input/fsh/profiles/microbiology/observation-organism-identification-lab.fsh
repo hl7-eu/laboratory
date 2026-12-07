@@ -34,7 +34,7 @@ Where a predefined target is sought and the answer is whether it is present, use
 * value[x] ^comment = "The organism from the SNOMED CT organism hierarchies (bacteria, fungi, protozoa, viruses, prions, helminths, arthropods). If the examination was performed but no organism was identified, 260415000 |Not detected| is given. A culture that grew only normal flora is identified as 23506009 |Normal flora|, a finding rather than an organism, and the value is repeated in interpretation. An indeterminate result is represented with dataAbsentReason, not with a value."
 
 * interpretation ^short = "Normal flora: for an organism assessed as such, or repeating the value"
-* interpretation ^comment = "An identified organism that the laboratory assesses as normal flora carries 23506009 |Normal flora| here, while the value stays the organism; no HL7 v3 interpretation code covers it (interim position, SEM-35). A culture that grew only normal flora carries 23506009 both as the value and here (interim position, SEM-22): the discussion of 2026-12-07 preferred the interpretation alone, but eu-lab-1 requires a value."
+* interpretation ^comment = "An identified organism that the laboratory assesses as normal flora carries 23506009 |Normal flora| here, while the value stays the organism; no HL7 v3 interpretation code covers it (interim position, SEM-35). A culture that grew only normal flora carries 23506009 both as the value and here (interim position, SEM-22): the discussion of 2026-12-07 preferred the interpretation alone, but eu-lab-1 requires a value (FHIR-60094 proposes to accept interpretation)."
 
 * method from OrganismIdentificationTechniqueEuVs (extensible)
 * method ^short = "The identification technique, e.g. MALDI-TOF mass spectrometry"

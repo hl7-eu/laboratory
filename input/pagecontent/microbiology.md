@@ -226,7 +226,7 @@ anything grow?*
 | no result | `Observation.dataAbsentReason` | `82334004` *Indeterminate* and the FHIR data-absent-reason codes |
 
 {% capture op_text %}
-The workbook prefers `41852-5 |Microorganism or agent identified in Specimen|` for the general culture and allows `11475-1`. This guide uses `11475-1` only, so that culture and identification keep distinct codes (white paper, principle 1); `41852-5` stays the code of the identification. The result is bound required, as the workbook asks (sheet Culture General, H27). Normal flora, which neither the workbook nor the white paper mention, is reported by the identification, not by the culture: as its value, repeated in `interpretation`. The discussion of 2026-12-07 preferred `interpretation` over the value; the value stays because `eu-lab-1` requires one. Open as well: whether an interpretation is needed, and whether a general culture code with the property `PrThr`, as requested in Berlin, would replace `11475-1`.
+The workbook prefers `41852-5 |Microorganism or agent identified in Specimen|` for the general culture and allows `11475-1`. This guide uses `11475-1` only, so that culture and identification keep distinct codes (white paper, principle 1); `41852-5` stays the code of the identification. The result is bound required, as the workbook asks (sheet Culture General, H27). Normal flora, which neither the workbook nor the white paper mention, is reported by the identification, not by the culture: as its value, repeated in `interpretation`. The discussion of 2026-12-07 preferred `interpretation` over the value; the value stays because `eu-lab-1` requires one; [FHIR-60094](https://jira.hl7.org/browse/FHIR-60094) proposes that `interpretation` also satisfies `eu-lab-1`. Open as well: whether an interpretation is needed, and whether a general culture code with the property `PrThr`, as requested in Berlin, would replace `11475-1`.
 {% endcapture %}
 {% include open-item.html issue=188 typ="interim" title="Code of the general culture" text=op_text %}
 
@@ -371,7 +371,7 @@ identified. A culture that grew only normal flora is identified as `23506009`
 *Normal flora*, a finding rather than an organism. The value is repeated in
 `interpretation`, where the discussion of 2026-12-07 would rather have it alone;
 `eu-lab-1` requires a value, so the value stays for now
-([Issue #188](#op-issue-188)).
+([Issue #188](#op-issue-188); [FHIR-60094](https://jira.hl7.org/browse/FHIR-60094) proposes to accept `interpretation`).
 
 **An organism assessed as normal flora** is identified as the organism; the
 assessment is given in `interpretation` as `23506009` *Normal flora*, since no
